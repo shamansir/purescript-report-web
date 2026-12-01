@@ -820,10 +820,12 @@
         "ref": "b40e6aeb3b4a03499011182d0d7b5936f3c72c30"
       },
       "report": {
-        "path": "../purescript-report"
+        "git": "https://github.com/shamansir/purescript-report.git",
+        "ref": "11364b9bc44cdd6b3510a5b533f604c70fb435a1"
       },
       "text-formatting": {
-        "path": "../purescript-doc"
+        "git": "https://github.com/shamansir/purescript-doc.git",
+        "ref": "ccc774205f9cd69a7cb653c9cc6bb5ef187e205c"
       },
       "yoga-tree-utils": {
         "git": "https://github.com/shamansir/purescript-yoga-tree-utils.git",
@@ -2186,8 +2188,9 @@
       ]
     },
     "report": {
-      "type": "local",
-      "path": "../purescript-report",
+      "type": "git",
+      "url": "https://github.com/shamansir/purescript-report.git",
+      "rev": "11364b9bc44cdd6b3510a5b533f604c70fb435a1",
       "dependencies": [
         "argonaut-generic",
         "colors",
@@ -2353,8 +2356,9 @@
       ]
     },
     "text-formatting": {
-      "type": "local",
-      "path": "../purescript-doc",
+      "type": "git",
+      "url": "https://github.com/shamansir/purescript-doc.git",
+      "rev": "ccc774205f9cd69a7cb653c9cc6bb5ef187e205c",
       "dependencies": [
         "arrays",
         "bifunctors",

@@ -33,17 +33,17 @@ workspace:
     registry: 68.10.1
   extraPackages:
     report:
-      # git: https://github.com/shamansir/purescript-report.git
-      # ref: <commit>
-      path: ../purescript-report
+      git: https://github.com/shamansir/purescript-report.git
+      ref: 11364b9bc44cdd6b3510a5b533f604c70fb435a1
+      # path: ../purescript-report
     # the dependencies of `report` which are not in the registry
     yoga-tree-utils:
       git: https://github.com/shamansir/purescript-yoga-tree-utils.git
       ref: 201106f76144be0ee48b87c0df6493f46aad214d
     text-formatting:
-      # git: https://github.com/shamansir/purescript-doc.git
-      # ref: <commit>
-      path: ../purescript-doc
+      git: https://github.com/shamansir/purescript-doc.git
+      ref: ccc774205f9cd69a7cb653c9cc6bb5ef187e205c
+      # path: ../purescript-doc
     dotlang:
       git: https://github.com/shamansir/purescript-dotlang.git
       ref: b40e6aeb3b4a03499011182d0d7b5936f3c72c30
