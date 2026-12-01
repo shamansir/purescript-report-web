@@ -24,6 +24,7 @@ import Report.Decorators.Tags (RawTag)
 
 import Report.Web.CSS as CSS
 import Report.Web.Helpers
+import Report.Web.Markup (markupSpan)
 import Report.Web.Helpers.InlineOrBlock
 import Report.Web.Decorators (renderDecorator, renderTags)
 
@@ -138,7 +139,7 @@ renderTabularAtomicValue = unwrap >>> \{ key, label, value } ->
         valueSpan =
             case _ of
                 AV.PText text ->
-                    qcolorSpan textColor text
+                    markupSpan textColor text
                 AV.PNumber num ->
                     qcolorSpan numColor $ formatNum num
                 AV.PInt int ->
@@ -222,7 +223,7 @@ renderTabularAtomicValue = unwrap >>> \{ key, label, value } ->
                         , onStartEditing : const unit
                         , onEditItemName : const unit
                         , onTagClick : const $ const unit
-                        , parentItemName : ""
+                        , parentItemName : mempty
                         , allDecorators : Decorators.empty
                         }
                     -}
@@ -240,6 +241,6 @@ renderTabularAtomicValue = unwrap >>> \{ key, label, value } ->
                         , onEdit : const unit
                         , onStartEditing : const unit
                         , onEditItemName : const unit
-                        , parentItemName : ""
+                        , parentItemName : mempty
                         , allDecorators : Decorators.fromArray' [ decorator ]
                         }

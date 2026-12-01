@@ -7,6 +7,7 @@ import Web.UIEvent.MouseEvent (MouseEvent)
 import Report.Core.Logic as CT
 import Report.Decorator (Key) as Decorator
 import Report.Decorator (Decorators)
+import Report.Markup (RepMarkup)
 {-
 import Report.Prefix (Key) as Prefix
 import Report.Prefix (Prefixes)
@@ -88,7 +89,7 @@ type SuffixRenderConfig i t =
        , isEditingItemName :: Maybe CT.EncodedValue
        , onEditItemName :: CT.EncodedValue -> i
        , parentSuffixes :: Suffixes t
-       , parentItemName :: String
+       , parentItemName :: RepMarkup
        , onTagClick :: t -> MouseEvent -> i
     --    , onTagMove :: t -> MouseEvent -> TagAction
        )
@@ -112,7 +113,7 @@ type DecoratorRenderConfig i =
        , isEditingItemName :: Maybe CT.EncodedValue
        , onEditItemName :: CT.EncodedValue -> i
        , allDecorators :: Decorators
-       , parentItemName :: String
+       , parentItemName :: RepMarkup
     --     key :: Prefix.Key
     --    , isSelected :: Boolean
     --    , isEditingPrefix :: Maybe CT.EncodedValue

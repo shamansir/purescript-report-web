@@ -11,6 +11,7 @@ package:
     - prelude
     - report
     - strings
+    - text-formatting
     - tuples
     - web-events
     - web-html
@@ -39,6 +40,10 @@ workspace:
     yoga-tree-utils:
       git: https://github.com/shamansir/purescript-yoga-tree-utils.git
       ref: 201106f76144be0ee48b87c0df6493f46aad214d
+    text-formatting:
+      # git: https://github.com/shamansir/purescript-doc.git
+      # ref: <commit>
+      path: ../purescript-doc
     dotlang:
       git: https://github.com/shamansir/purescript-dotlang.git
       ref: b40e6aeb3b4a03499011182d0d7b5936f3c72c30

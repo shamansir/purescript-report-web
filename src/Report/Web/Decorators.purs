@@ -33,6 +33,8 @@ import Report.Decorators.Tags (Tags(..))
 import Report.Decorators.Tags (toArray) as Tags
 
 import Report.Web.Helpers
+import Report.Web.Markup (markup)
+import Report.Markup (RepMarkup)
 import Report.Web.Helpers.InlineOrBlock
 import Report.Web.Helpers.VisualState (VState(..), VStates)
 import Report.Web.Decorators.Types (DecoratorsRenderConfig, DecoratorRenderConfig, TagsRenderConfig, EditableValueEvents)
@@ -79,7 +81,7 @@ renderSuffixes conf item =
 renderDecorators_
     :: forall w i
      . DecoratorsRenderConfig i
-    -> String
+    -> RepMarkup
     -> Decorators
     -> Array Dec.Key
     -> VStates /\ Array (InlineOrBlock w i)
@@ -203,7 +205,7 @@ renderDecorator conf =
             Just (Dec.SDescription description) ->
                 Tuple VNeutral $
                 Inline $ whenNotEditing $
-                    HH.span [ HP.style "font-size: 0.8em; color: silver;" ] [ HH.text description ]
+                    HH.span [ HP.style "font-size: 0.8em; color: silver;" ] [ markup description ]
             Just _ -> qskip
             Nothing -> qskip
         Dec.KReference -> case currentDecorator of

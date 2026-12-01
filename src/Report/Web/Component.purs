@@ -70,6 +70,8 @@ import Report.Web.Decorators.Tags (subjTagBadge, subjTagWrap, itemTagBadge, item
 import Report.Web.GroupPath (groupPathId) as GP
 import Report.Web.GroupPath (groupPathId, renderPath)
 import Report.Web.CSS as CSS
+import Report.Web.Markup (markup, markupSpan)
+import Report.Markup (RepMarkup(..), toPlainText)
 import Report.Web.Helpers (qspacerSpan, qcolorSpan, qitemmarkerSpan, lineHeight, nestMargin, qemptySpan, H)
 import Report.Web.Helpers.InlineOrBlock as IoB
 import Report.Web.Helpers.UrlConfig as UC
@@ -495,7 +497,7 @@ component cfg =
                 Smos  -> reportToExport # Report.toSmos  @x @subj_id @subj_tag @item_tag includeRule
             exportSelected trg = state.mbExportTo == Just trg
 
-            findSubjName :: subj_id -> Maybe String
+            findSubjName :: subj_id -> Maybe RepMarkup
             findSubjName subjId = Map.lookup subjId selKeys <#> R.s_name @subj_id
 
             menuButtons =
@@ -540,7 +542,7 @@ component cfg =
             subjNavigationItem subjId =
                 let
                     uniqueId = (R.convertTo subjId :: String)
-                    subjName = findSubjName subjId # fromMaybe "--"
+                    subjName = findSubjName subjId # fromMaybe (RepMarkup "--")
                 in HH.span
                     []
                     [ HH.a
@@ -549,7 +551,7 @@ component cfg =
                         [ if state.flags.subjectNavigationExpanded || state.flags.subjectNavigationPinned
                             then HH.span
                                 [ HP.style CSS.subjectsNavBadge ]
-                                [ HH.text subjName ]
+                                [ markup subjName ]
                             else HH.text ""
                         , HH.text "⦿"
                         ]
@@ -580,11 +582,11 @@ component cfg =
 
             groupsSelNavigationItems idx (subjId /\ groupsC) =
                 let
-                    subjName = findSubjName subjId # fromMaybe "--"
+                    subjName = findSubjName subjId # fromMaybe (RepMarkup "--")
                 in
                     HH.div
                         [ ]
-                        $ HH.div [ HP.style $ CSS.groupsNavSubjectName (idx == 0) ] [ HH.text subjName ]
+                        $ HH.div [ HP.style $ CSS.groupsNavSubjectName (idx == 0) ] [ markup subjName ]
                         : (groupsSelNavigationChain {- <$> Chain.toArray <$> map R.g_title -} <$> groupsC)
 
             groupsSelNavigationChain groupC =
@@ -594,7 +596,7 @@ component cfg =
                     curGroupPath = R.g_path $ Chain.last groupC
                     renderGroupRep idx gtitle =
                         if idx == chainLen - 1
-                        then HH.span [] [ HH.text gtitle ]
+                        then HH.span [] [ markup gtitle ]
                         else HH.span [ HP.style CSS.groupsNavUnselectedIndicator ] [ HH.text ">" ]
 
                 in HH.div
@@ -642,7 +644,7 @@ component cfg =
         = subjects
             # Array.filter (makeTagFilter tagFilter)
             # Array.filter (case loadFilterStr subjFilter of
-                Just filterStr -> \subj -> String.contains (String.Pattern $ String.toLower filterStr) $ String.toLower $ R.s_name @subj_id subj
+                Just filterStr -> \subj -> String.contains (String.Pattern $ String.toLower filterStr) $ String.toLower $ toPlainText $ R.s_name @subj_id subj
                 Nothing -> const true)
             # Array.sortWith (sortSubjects sortBy)
             # (if sortBy == ByWeight then Array.reverse else identity)
@@ -732,7 +734,7 @@ component cfg =
     sortSubjects :: SubjectSort -> subj -> SortKey
     sortSubjects = case _ of
         ByWeight -> R.i_stats >>> R.weightOf >>> SN
-        Alpha ->    R.s_name @subj_id >>> SS
+        Alpha ->    R.s_name @subj_id >>> toPlainText >>> SS
 
     subjTocRow selectedSubjectsIds subj =
         let
@@ -751,7 +753,7 @@ component cfg =
                 , HP.style $ CSS.subjectTocNameBtn isSelected
                 ]
                 (
-                    [ HH.text $ R.s_name @subj_id subj
+                    [ markup $ R.s_name @subj_id subj
                     , case R.gotTotalFromStats $ R.i_stats subj of
                         R.Defined gotTotal -> gotTotalBadge gotTotal
                         _ -> HH.text ""
@@ -813,11 +815,11 @@ component cfg =
     editNavigation location s = case location of -- FIXME: now we have location stored in the data type, we don't need any proxy methods to case-switch it
         AtSubj subjId ->            Navigation.toSubj subjId
         AtGroup subjId groupPath -> Navigation.editGroupName subjId groupPath
-                                    $ maybe (CT.EncodedValue "") (R.g_title >>> CT.EncodedValue)
+                                    $ maybe (CT.EncodedValue "") (R.g_title >>> unwrap >>> CT.EncodedValue)
                                     $ R.findGroup subjId groupPath s.sourceReport
         AtItem subjId groupPath itemIdx ->
                                     Navigation.editItemName subjId groupPath itemIdx
-                                    $ maybe (CT.EncodedValue "") (R.i_title >>> CT.EncodedValue)
+                                    $ maybe (CT.EncodedValue "") (R.i_title >>> unwrap >>> CT.EncodedValue)
                                     $ R.findItem subjId groupPath itemIdx s.sourceReport
         AtDecorator subjId groupPath itemIdx decoratorKey ->
                                     Navigation.editDecorator subjId groupPath itemIdx decoratorKey
@@ -1202,7 +1204,7 @@ renderSubject options navigatedTo collapsedMap subj groupsArr =
             [ HP.style $ CSS.subjectHeader isNavigatedToSubj
             , HE.onClick $ const ClearNavigation
             ]
-            [ HH.text $ R.s_name @subj_id subj
+            [ markup $ R.s_name @subj_id subj
             , HH.span [ HP.style CSS.subjectTagsSpan ] $ pure $ renderSubjTags (R.i_tags @subj_tag subj)
             ]
         : (const NoOp <$> renderSubjectTabularValues subj)
@@ -1240,7 +1242,7 @@ renderSubject options navigatedTo collapsedMap subj groupsArr =
                                         , HP.style $ CSS.groupCollapseToggle isCollapsed
                                         ]
                                         [ HH.text $ if isCollapsed then "▶" else "▼" ]
-                                    , HH.text $ R.g_title group
+                                    , markup $ R.g_title group
                                     ]
                                 , qspacerSpan
                                 , renderPath groupPath
@@ -1299,7 +1301,7 @@ renderSubject options navigatedTo collapsedMap subj groupsArr =
                     mkEditTitleInput = EI.mkValueEditInput ititleEvents ititleEvents.onEditItemName
                     qitemnameSpan color =
                         if not editingName
-                            then qcolorSpan color itemName
+                            then markupSpan color itemName
                             else mkEditTitleInput $ _.itemName <$> voeItemName
                     renderDecoratorsConfig =
                         { mbSelectedDecorator : mbCurrentDecorator
@@ -1340,7 +1342,7 @@ renderSubject options navigatedTo collapsedMap subj groupsArr =
                     , HE.onClick $ \mevt -> NavigateByMouseClickTo mevt $ AtItem subjId groupPath itemIdx
                     ]
                     $ HH.span_ (Array.intersperse qspacerSpan inlinePrefixes)
-                    : case itemTitle of
+                    : case unwrap itemTitle of
                         "" -> HH.text ""
                         _ ->
                             HH.span

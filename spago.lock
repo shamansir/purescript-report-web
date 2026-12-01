@@ -15,6 +15,7 @@
             "prelude",
             "report",
             "strings",
+            "text-formatting",
             "tuples",
             "web-events",
             "web-html",
@@ -38,6 +39,7 @@
             "contravariant",
             "control",
             "datetime",
+            "debug",
             "distributive",
             "dodo-printer",
             "dom-indexed",
@@ -48,10 +50,12 @@
             "exceptions",
             "exists",
             "exitcodes",
+            "fixed-points",
             "foldable-traversable",
             "foreign",
             "foreign-object",
             "fork",
+            "formatters",
             "free",
             "freeap",
             "functions",
@@ -69,6 +73,7 @@
             "js-date",
             "js-promise",
             "lazy",
+            "lcg",
             "lists",
             "maybe",
             "media-types",
@@ -90,11 +95,15 @@
             "ordered-collections",
             "orders",
             "parallel",
+            "parsing",
             "partial",
             "posix-types",
             "prelude",
             "profunctor",
             "psci-support",
+            "quickcheck",
+            "quickcheck-laws",
+            "random",
             "record",
             "record-extra",
             "refs",
@@ -104,6 +113,8 @@
             "string-parsers",
             "strings",
             "tailrec",
+            "text-formatting",
+            "these",
             "transformers",
             "tuples",
             "type-equality",
@@ -811,6 +822,9 @@
       "report": {
         "path": "../purescript-report"
       },
+      "text-formatting": {
+        "path": "../purescript-doc"
+      },
       "yoga-tree-utils": {
         "git": "https://github.com/shamansir/purescript-yoga-tree-utils.git",
         "ref": "201106f76144be0ee48b87c0df6493f46aad214d"
@@ -1259,6 +1273,17 @@
         "yoga-json"
       ]
     },
+    "fixed-points": {
+      "type": "registry",
+      "version": "7.0.0",
+      "integrity": "sha256-Mj1281KvhL/l8GKKL0ZSdOUunz7J0/xn7O5yQgTKBpc=",
+      "dependencies": [
+        "exists",
+        "newtype",
+        "prelude",
+        "transformers"
+      ]
+    },
     "foldable-traversable": {
       "type": "registry",
       "version": "6.0.0",
@@ -1332,6 +1357,20 @@
         "prelude",
         "strings",
         "tuples"
+      ]
+    },
+    "formatters": {
+      "type": "registry",
+      "version": "7.0.0",
+      "integrity": "sha256-ViGY8XoXmPFDPnuFHfgJzq8+UJshr8erfDOcY6fofRk=",
+      "dependencies": [
+        "datetime",
+        "fixed-points",
+        "lists",
+        "numbers",
+        "parsing",
+        "prelude",
+        "transformers"
       ]
     },
     "free": {
@@ -1617,6 +1656,19 @@
         "foldable-traversable",
         "invariant",
         "prelude"
+      ]
+    },
+    "lcg": {
+      "type": "registry",
+      "version": "4.0.0",
+      "integrity": "sha256-bUYyfXYmjTn7zSpj2hTiePywzsuD80fCjkonsrpdGOw=",
+      "dependencies": [
+        "effect",
+        "integers",
+        "maybe",
+        "partial",
+        "prelude",
+        "random"
       ]
     },
     "lists": {
@@ -1956,6 +2008,38 @@
         "transformers"
       ]
     },
+    "parsing": {
+      "type": "registry",
+      "version": "10.3.0",
+      "integrity": "sha256-8gjwCqLq2mV8zlleVo7kTLQsjqSyDbVRGw51OSU0O9s=",
+      "dependencies": [
+        "arrays",
+        "control",
+        "effect",
+        "either",
+        "enums",
+        "foldable-traversable",
+        "functions",
+        "identity",
+        "integers",
+        "lazy",
+        "lists",
+        "maybe",
+        "newtype",
+        "nullable",
+        "numbers",
+        "partial",
+        "prelude",
+        "st",
+        "strings",
+        "tailrec",
+        "transformers",
+        "tuples",
+        "unfoldable",
+        "unicode",
+        "unsafe-coerce"
+      ]
+    },
     "partial": {
       "type": "registry",
       "version": "4.0.0",
@@ -2016,6 +2100,58 @@
         "prelude"
       ]
     },
+    "quickcheck": {
+      "type": "registry",
+      "version": "8.0.1",
+      "integrity": "sha256-SfW+maesCt0jnnFhfrgJZGPcWLj8oFcGbcDIVklmdzc=",
+      "dependencies": [
+        "arrays",
+        "console",
+        "control",
+        "effect",
+        "either",
+        "enums",
+        "exceptions",
+        "foldable-traversable",
+        "gen",
+        "identity",
+        "integers",
+        "lazy",
+        "lcg",
+        "lists",
+        "maybe",
+        "newtype",
+        "nonempty",
+        "numbers",
+        "partial",
+        "prelude",
+        "record",
+        "st",
+        "strings",
+        "tailrec",
+        "transformers",
+        "tuples",
+        "unfoldable"
+      ]
+    },
+    "quickcheck-laws": {
+      "type": "registry",
+      "version": "7.0.0",
+      "integrity": "sha256-hDd4Q99TNlEz9sU0Cssm7n6+BswAq69HL8KqNP5UKOU=",
+      "dependencies": [
+        "enums",
+        "quickcheck"
+      ]
+    },
+    "random": {
+      "type": "registry",
+      "version": "6.0.0",
+      "integrity": "sha256-7sZRo6P9UIiXDZ9s2QL9T8h3wlIwLdQrR4+oZKOijQw=",
+      "dependencies": [
+        "effect",
+        "integers"
+      ]
+    },
     "record": {
       "type": "registry",
       "version": "4.0.0",
@@ -2069,6 +2205,7 @@
         "record-extra",
         "string-parsers",
         "strings",
+        "text-formatting",
         "tuples",
         "yaml-next",
         "yoga-json",
@@ -2213,6 +2350,46 @@
         "partial",
         "prelude",
         "refs"
+      ]
+    },
+    "text-formatting": {
+      "type": "local",
+      "path": "../purescript-doc",
+      "dependencies": [
+        "arrays",
+        "bifunctors",
+        "colors",
+        "datetime",
+        "debug",
+        "dodo-printer",
+        "effect",
+        "either",
+        "enums",
+        "exceptions",
+        "foldable-traversable",
+        "formatters",
+        "lists",
+        "maybe",
+        "newtype",
+        "ordered-collections",
+        "prelude",
+        "strings",
+        "these",
+        "transformers",
+        "tuples"
+      ]
+    },
+    "these": {
+      "type": "registry",
+      "version": "6.0.0",
+      "integrity": "sha256-I2QW4ZpaCf51oV6DeGiT3yeP4/k6G8vUHHXshK4NYc0=",
+      "dependencies": [
+        "arrays",
+        "gen",
+        "lists",
+        "quickcheck",
+        "quickcheck-laws",
+        "tuples"
       ]
     },
     "transformers": {
